@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pemesanan Kantin Catering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .hasil {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Pemesanan Kantin Catering</h1>
+
+    <label>Nama Pemesan</label>
+    <input type="text" id="nama">
+
+    <label>Pilih Menu</label>
+    <select id="menu">
+        <option value="15000">Nasi Ayam - Rp15.000</option>
+        <option value="12000">Nasi Goreng - Rp12.000</option>
+        <option value="10000">Mie Goreng - Rp10.000</option>
+        <option value="8000">Nasi Kuning - Rp8.000</option>
+    </select>
+
+    <label>Jumlah Pesanan</label>
+    <input type="number" id="jumlah" min="1" value="1">
+
+    <button onclick="hitung()">Pesan Sekarang</button>
+
+    <div class="hasil" id="hasil"></div>
+</div>
+
+<script>
+    function hitung() {
+        let nama = document.getElementById("nama").value;
+        let menu = document.getElementById("menu");
+        let harga = menu.value;
+        let namaMenu = menu.options[menu.selectedIndex].text;
+        let jumlah = document.getElementById("jumlah").value;
+
+        let total = harga * jumlah;
+
+        if (nama === "") {
+            alert("Nama pemesan harus diisi!");
+            return;
+        }
+
+        document.getElementById("hasil").innerHTML = `
+            <h3>Detail Pesanan</h3>
+            <p>Nama Pemesan: <b>${nama}</b></p>
+            <p>Menu: ${namaMenu}</p>
+            <p>Jumlah: ${jumlah}</p>
+            <p><b>Total Bayar: Rp${total.toLocaleString()}</b></p>
+        `;
+    }
+</script>
+
+</body>
+</html>
